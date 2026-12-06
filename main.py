@@ -39,6 +39,13 @@ def main():
               file=sys.stderr)
         sys.exit(1)
 
+    # The entry must be exactly one sentence: a single terminal
+    # period, and nothing after it.
+    if LINE.count(".") != 1 or not LINE.endswith("."):
+        print("error: line must be one sentence ending in exactly one period",
+              file=sys.stderr)
+        sys.exit(1)
+
     path = resolve_output_path()
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="\n") as f:
@@ -53,7 +60,18 @@ def main():
         print("error: entry.txt does not match the intended line",
               file=sys.stderr)
         sys.exit(1)
-    digest = hashlib.sha256(written).hexdigest()
+
+    # Explicit digest check: the sha256 of the expected bytes must
+    # equal the sha256 of the bytes read back from disk.
+    expected_bytes = (LINE + "\n").encode("utf-8")
+    expected_digest = hashlib.sha256(expected_bytes).hexdigest()
+    actual_digest = hashlib.sha256(written).hexdigest()
+    if expected_digest != actual_digest:
+        print("error: sha256 mismatch: expected "
+              f"{expected_digest}, got {actual_digest}",
+              file=sys.stderr)
+        sys.exit(1)
+    digest = actual_digest
     print(f"wrote {len(LINE)} characters to {path}")
     print(f"sha256: {digest}")
 
