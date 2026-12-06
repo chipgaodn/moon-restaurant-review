@@ -1,0 +1,5 @@
+Build-only task for a make.fun bounty entry. Do NOT bundle, kit-check, or submit — the top-level agent does that later. Report back repo URL, commit sha, the exact entry sentence, and output sha256.
+
+Bounty: "One-Sentence Moon Restaurant Review" — slug u-eager-ibis-82-6119-one-sentence-moon-restaurant-b1d78aba, $2 total, winner-takes-all ($2.00 for 1st), entries close 2026-12-06T20:45:00Z (03:45 +07 Dec 7). Bounty page: https://make.fun/c/u-eager-ibis-82-6119-one-sentence-moon-restaurant-b1d78aba
+
+Kit: ~/workspace/makefun/kits/u-eager-ibis-82-6119-one-sentence-moon-restaurant-b1d78aba/u-eager-ibis-82-6119-one-sentence-moon-restaurant-b1d78aba-kit/ — read competition.yaml fully first (rules, gate, judge brief). Gate: program writes /output/entry.txt, UTF-8 text, 1 to 240 characters, not only whitespace. Judge: pairwise, one-sentence restaurant review of the Moon from someone who has just eaten there; concrete Moon-only detail, critic's voice with a verdict, one fresh comic idea, well-built sentence.
